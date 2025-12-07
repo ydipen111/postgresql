@@ -60,3 +60,18 @@ app.get('/api/fetchbyId/:number', (req, res) => {
     }
   })
 })
+
+app.put('/api/update/:number', (req, res) => {
+  const number = req.params.number;
+  const name = req.body.name;
+  const updateQuery = 'UPDATE userlogin SET name=$1 WHERE number=$2 ';
+  con.query(updateQuery, [name, number], (err, result) => {
+    if (err) {
+      res.send(err.message);
+
+    } else {
+      res.send("updated successfully");
+
+    }
+  })
+})
