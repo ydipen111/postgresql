@@ -1,5 +1,6 @@
 import { Client } from 'pg';
 import express from 'express';
+import router from './routes/ListingRoutes.js';
 
 const app = express();
 app.use(express.json());
@@ -75,3 +76,18 @@ app.put('/api/update/:number', (req, res) => {
     }
   })
 })
+
+app.delete('/api/delete/:number', (req, res) => {
+  const number = req.params.number;
+  const deleteQuery = 'DELETE FROM userlogin WHERE number=$1 ';
+  con.query(deleteQuery, [number], (err, result) => {
+    if (err) {
+      res.send(err)
+    } else {
+      res.send(result)
+    }
+  })
+
+})
+
+app.use('/api', router)
