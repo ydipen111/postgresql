@@ -1,12 +1,13 @@
-import { Client } from "pg";
 
-const client = new Client({
-  host: 'localhost',
-  user: 'postgres',
+import pkg from "pg";
+const { Pool } = pkg;
+
+const pool = new Pool({
+  user: "postgres",
+  host: "localhost",
+  database: "KP",
+  password: "Postgresql",
   port: 5432,
-  password: 'Postgresql',
-  database: 'KP'
-})
-await client.connect();
+});
 
-export default client;
+export default pool;
